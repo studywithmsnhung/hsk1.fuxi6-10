@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Tổng hợp – Bài 6 đến 10 | HSK 1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #222; }
+  header {
+    background: linear-gradient(135deg, #1a3c5e, #2d6a9f);
+    color: white; text-align: center; padding: 28px 20px 20px;
+  }
+  header h1 { font-size: 1.9em; letter-spacing: 1px; }
+  header p { font-size: 1em; opacity: 0.85; margin-top: 6px; }
+
+  /* TAB NAV */
+  .tab-nav {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    background: #1a3c5e; gap: 4px; padding: 10px 12px;
+  }
+  .tab-btn {
+    padding: 8px 18px; border: none; border-radius: 20px;
+    background: rgba(255,255,255,0.12); color: #fff;
+    font-size: 0.92em; cursor: pointer; transition: background 0.2s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.28); }
+  .tab-btn.active { background: #f0c040; color: #1a3c5e; font-weight: bold; }
+
+  /* TAB CONTENT */
+  .tab-content { display: none; padding: 24px 16px; max-width: 1100px; margin: auto; }
+  .tab-content.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-title {
+    background: #1a3c5e; color: white; border-radius: 8px 8px 0 0;
+    padding: 10px 18px; font-size: 1.05em; font-weight: bold; margin-top: 28px;
+  }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; background: white;
+    border-radius: 0 0 8px 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 8px; }
+  th { background: #2d6a9f; color: white; padding: 10px 12px; font-size: 0.9em; text-align: left; }
+  td { padding: 9px 12px; border-bottom: 1px solid #e8edf3; font-size: 0.92em; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f0f7ff; }
+
+  /* WORD STYLING */
+  .zh { font-size: 1.3em; font-weight: bold; color: #c0392b; }
+  .py { color: #27ae60; font-style: italic; font-size: 0.95em; }
+  .vi { color: #555; }
+  .type-tag {
+    display: inline-block; background: #e8f4fd; color: #2d6a9f;
+    border-radius: 10px; padding: 1px 8px; font-size: 0.8em; margin-left: 4px;
+  }
+  .star { color: #e67e22; font-size: 0.8em; }
+
+  /* GRAMMAR */
+  .gram-title { color: #c0392b; font-weight: bold; font-size: 1em; }
+  .gram-struct {
+    background: #fff8e1; border-left: 3px solid #f0c040;
+    padding: 7px 12px; margin: 6px 0; border-radius: 0 6px 6px 0;
+    font-family: monospace; font-size: 0.95em;
+  }
+  .example-zh { color: #1a5276; font-weight: bold; }
+  .example-py { color: #1e8449; font-style: italic; font-size: 0.88em; }
+  .example-vi { color: #666; font-size: 0.88em; }
+
+  /* DIALOG */
+  .dialog-box {
+    background: white; border-radius: 8px; padding: 14px 18px;
+    margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  }
+  .dialog-scene {
+    font-size: 0.82em; color: #888; margin-bottom: 8px; font-style: italic;
+  }
+  .line-a { color: #154360; margin-bottom: 4px; }
+  .line-b { color: #1a5e20; margin-bottom: 4px; }
+  .speaker { font-weight: bold; margin-right: 6px; }
+
+  /* PHONETICS */
+  .phon-card {
+    background: white; border-radius: 8px; padding: 16px 18px;
+    margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  }
+  .phon-title { font-weight: bold; color: #1a3c5e; margin-bottom: 8px; }
+  .tone-box {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(160px,1fr));
+    gap: 8px; margin-top: 8px;
+  }
+  .tone-item {
+    background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px;
+    padding: 8px 10px; text-align: center;
+  }
+  .tone-combo { font-size: 1.1em; color: #c0392b; font-weight: bold; }
+  .tone-example { font-size: 0.85em; color: #555; margin-top: 3px; }
+
+  /* HANZI */
+  .hanzi-grid {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+    gap: 10px; margin-top: 10px;
+  }
+  .hanzi-card {
+    background: white; border-radius: 8px; text-align: center;
+    padding: 12px 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .hanzi-char { font-size: 2.2em; color: #c0392b; }
+  .hanzi-py { color: #27ae60; font-size: 0.85em; margin-top: 2px; }
+  .hanzi-vi { color: #555; font-size: 0.82em; }
+
+  .bushou-card {
+    display: inline-block; background: #e8f4fd; border-radius: 8px;
+    padding: 10px 16px; margin: 6px; text-align: center;
+  }
+  .bushou-char { font-size: 1.8em; color: #2d6a9f; }
+  .bushou-name { font-size: 0.8em; color: #555; display: block; }
+
+  /* CULTURE */
+  .culture-box {
+    background: linear-gradient(135deg, #fff9e6, #fff3cd);
+    border: 1px solid #f0c040; border-radius: 10px;
+    padding: 16px 20px; margin: 14px 0;
+  }
+  .culture-box h3 { color: #7d6608; margin-bottom: 8px; }
+
+  .note { background: #fff3f3; border-left: 3px solid #e74c3c;
+    padding: 8px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 0.9em; }
+
+  footer { text-align: center; padding: 18px; color: #888; font-size: 0.85em; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Ôn tập Tổng hợp – Bài 6 đến 10</h1>
+  <p>Giáo trình chuẩn HSK 1 | Từ mới · Ngữ pháp · Giao tiếp · Ngữ âm · Chữ Hán</p>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('vocab')">📖 Từ mới</button>
+  <button class="tab-btn" onclick="showTab('grammar')">📝 Ngữ pháp</button>
+  <button class="tab-btn" onclick="showTab('comm')">💬 Giao tiếp</button>
+  <button class="tab-btn" onclick="showTab('phon')">🔊 Ngữ âm</button>
+  <button class="tab-btn" onclick="showTab('hanzi')">✍️ Chữ Hán</button>
+</div>
+
+<!-- ==================== TAB 1: TỪ MỚI ==================== -->
+<div id="vocab" class="tab-content active">
+
+  <div class="section-title">📘 Bài 6 – 我会说汉语 (Tôi biết nói tiếng Trung)</div>
+  <table>
+    <tr><th>Chữ Hán</th><th>Pinyin</th><th>Loại từ</th><th>Nghĩa</th></tr>
+    <tr><td class="zh">会</td><td class="py">huì</td><td><span class="type-tag">ĐT</span></td><td>biết, có thể</td></tr>
+    <tr><td class="zh">说</td><td class="py">shuō</td><td><span class="type-tag">ĐGT</span></td><td>nói</td></tr>
+    <tr><td class="zh">妈妈</td><td class="py">māma</td><td><span class="type-tag">DT</span></td><td>mẹ, má</td></tr>
+    <tr><td class="zh">菜</td><td class="py">cài</td><td><span class="type-tag">DT</span></td><td>rau, món ăn</td></tr>
+    <tr><td class="zh">很</td><td class="py">hěn</td><td><span class="type-tag">PHÓ</span></td><td>rất</td></tr>
+    <tr><td class="zh">*好吃</td><td class="py">hǎochī</td><td><span class="type-tag">TT</span></td><td>ngon <span class="star">★ngoài chuẩn</span></td></tr>
+    <tr><td class="zh">做</td><td class="py">zuò</td><td><span class="type-tag">ĐGT</span></td><td>làm, nấu</td></tr>
+    <tr><td class="zh">写</td><td class="py">xiě</td><td><span class="type-tag">ĐGT</span></td><td>viết</td></tr>
+    <tr><td class="zh">汉字</td><td class="py">Hànzì</td><td><span class="type-tag">DT</span></td><td>chữ Hán</td></tr>
+    <tr><td class="zh">字</td><td class="py">zì</td><td><span class="type-tag">DT</span></td><td>chữ</td></tr>
+    <tr><td class="zh">怎么</td><td class="py">zěnme</td><td><span class="type-tag">ĐT</span></td><td>thế nào, làm thế nào</td></tr>
+    <tr><td class="zh">读</td><td class="py">dú</td><td><span class="type-tag">ĐGT</span></td><td>đọc</td></tr>
+  </table>
+
+  <div class="section-title">📘 Bài 7 – 今天几号？(Hôm nay là ngày mấy?)</div>
+  <table>
+    <tr><th>Chữ Hán</th><th>Pinyin</th><th>Loại từ</th><th>Nghĩa</th></tr>
+    <tr><td class="zh">请</td><td class="py">qǐng</td><td><span class="type-tag">ĐGT</span></td><td>mời, xin</td></tr>
+    <tr><td class="zh">*问</td><td class="py">wèn</td><td><span class="type-tag">ĐGT</span></td><td>hỏi <span class="star">★</span></td></tr>
+    <tr><td class="zh">今天</td><td class="py">jīntiān</td><td><span class="type-tag">DT</span></td><td>hôm nay</td></tr>
+    <tr><td class="zh">号</td><td class="py">hào</td><td><span class="type-tag">DT</span></td><td>ngày (trong tháng)</td></tr>
+    <tr><td class="zh">月</td><td class="py">yuè</td><td><span class="type-tag">DT</span></td><td>tháng, mặt trăng</td></tr>
+    <tr><td class="zh">星期</td><td class="py">xīngqī</td><td><span class="type-tag">DT</span></td><td>tuần, thứ</td></tr>
+    <tr><td class="zh">昨天</td><td class="py">zuótiān</td><td><span class="type-tag">DT</span></td><td>hôm qua</td></tr>
+    <tr><td class="zh">明天</td><td class="py">míngtiān</td><td><span class="type-tag">DT</span></td><td>ngày mai</td></tr>
+    <tr><td class="zh">去</td><td class="py">qù</td><td><span class="type-tag">ĐGT</span></td><td>đi</td></tr>
+    <tr><td class="zh">学校</td><td class="py">xuéxiào</td><td><span class="type-tag">DT</span></td><td>trường học</td></tr>
+    <tr><td class="zh">看</td><td class="py">kàn</td><td><span class="type-tag">ĐGT</span></td><td>nhìn, xem</td></tr>
+    <tr><td class="zh">书</td><td class="py">shū</td><td><span class="type-tag">DT</span></td><td>sách</td></tr>
+  </table>
+
+  <div class="section-title">📘 Bài 8 – 我想喝茶 (Tôi muốn uống trà)</div>
+  <table>
+    <tr><th>Chữ Hán</th><th>Pinyin</th><th>Loại từ</th><th>Nghĩa</th></tr>
+    <tr><td class="zh">想</td><td class="py">xiǎng</td><td><span class="type-tag">ĐT</span></td><td>muốn, nghĩ</td></tr>
+    <tr><td class="zh">喝</td><td class="py">hē</td><td><span class="type-tag">ĐGT</span></td><td>uống</td></tr>
+    <tr><td class="zh">茶</td><td class="py">chá</td><td><span class="type-tag">DT</span></td><td>trà</td></tr>
+    <tr><td class="zh">吃</td><td class="py">chī</td><td><span class="type-tag">ĐGT</span></td><td>ăn</td></tr>
+    <tr><td class="zh">米饭</td><td class="py">mǐfàn</td><td><span class="type-tag">DT</span></td><td>cơm</td></tr>
+    <tr><td class="zh">下午</td><td class="py">xiàwǔ</td><td><span class="type-tag">DT</span></td><td>buổi chiều</td></tr>
+    <tr><td class="zh">商店</td><td class="py">shāngdiàn</td><td><span class="type-tag">DT</span></td><td>cửa hàng</td></tr>
+    <tr><td class="zh">买</td><td class="py">mǎi</td><td><span class="type-tag">ĐGT</span></td><td>mua</td></tr>
+    <tr><td class="zh">个</td><td class="py">gè</td><td><span class="type-tag">LƯỢNG</span></td><td>lượng từ phổ thông</td></tr>
+    <tr><td class="zh">杯子</td><td class="py">bēizi</td><td><span class="type-tag">DT</span></td><td>cái cốc, tách</td></tr>
+    <tr><td class="zh">这</td><td class="py">zhè</td><td><span class="type-tag">ĐT</span></td><td>này, đây</td></tr>
+    <tr><td class="zh">多少</td><td class="py">duōshao</td><td><span class="type-tag">ĐT</span></td><td>bao nhiêu</td></tr>
+    <tr><td class="zh">钱</td><td class="py">qián</td><td><span class="type-tag">DT</span></td><td>tiền</td></tr>
+    <tr><td class="zh">块</td><td class="py">kuài</td><td><span class="type-tag">LƯỢNG</span></td><td>đồng (tiền tệ)</td></tr>
+    <tr><td class="zh">那</td><td class="py">nà</td><td><span class="type-tag">ĐT</span></td><td>kia, đó</td></tr>
+  </table>
+
+  <div class="section-title">📘 Bài 9 – 你儿子在哪儿工作？(Con trai anh làm việc ở đâu?)</div>
+  <table>
+    <tr><th>Chữ Hán</th><th>Pinyin</th><th>Loại từ</th><th>Nghĩa</th></tr>
+    <tr><td class="zh">小</td><td class="py">xiǎo</td><td><span class="type-tag">TT</span></td><td>nhỏ, bé</td></tr>
+    <tr><td class="zh">猫</td><td class="py">māo</td><td><span class="type-tag">DT</span></td><td>con mèo</td></tr>
+    <tr><td class="zh">在</td><td class="py">zài</td><td><span class="type-tag">ĐGT/GT</span></td><td>ở, đang (ở)</td></tr>
+    <tr><td class="zh">那儿</td><td class="py">nàr</td><td><span class="type-tag">ĐT</span></td><td>ở đó, chỗ đó</td></tr>
+    <tr><td class="zh">狗</td><td class="py">gǒu</td><td><span class="type-tag">DT</span></td><td>con chó</td></tr>
+    <tr><td class="zh">椅子</td><td class="py">yǐzi</td><td><span class="type-tag">DT</span></td><td>cái ghế</td></tr>
+    <tr><td class="zh">下面</td><td class="py">xiàmiàn</td><td><span class="type-tag">DT</span></td><td>phía dưới, bên dưới</td></tr>
+    <tr><td class="zh">哪儿</td><td class="py">nǎr</td><td><span class="type-tag">ĐT</span></td><td>ở đâu</td></tr>
+    <tr><td class="zh">工作</td><td class="py">gōngzuò</td><td><span class="type-tag">ĐGT/DT</span></td><td>làm việc, công việc</td></tr>
+    <tr><td class="zh">儿子</td><td class="py">érzi</td><td><span class="type-tag">DT</span></td><td>con trai</td></tr>
+    <tr><td class="zh">医院</td><td class="py">yīyuàn</td><td><span class="type-tag">DT</span></td><td>bệnh viện</td></tr>
+    <tr><td class="zh">医生</td><td class="py">yīshēng</td><td><span class="type-tag">DT</span></td><td>bác sĩ</td></tr>
+    <tr><td class="zh">爸爸</td><td class="py">bàba</td><td><span class="type-tag">DT</span></td><td>bố, ba</td></tr>
+  </table>
+
+  <div class="section-title">📘 Bài 10 – 我能坐这儿吗？(Tôi có thể ngồi ở đây không?)</div>
+  <table>
+    <tr><th>Chữ Hán</th><th>Pinyin</th><th>Loại từ</th><th>Nghĩa</th></tr>
+    <tr><td class="zh">桌子</td><td class="py">zhuōzi</td><td><span class="type-tag">DT</span></td><td>cái bàn</td></tr>
+    <tr><td class="zh">上</td><td class="py">shàng</td><td><span class="type-tag">DT</span></td><td>trên, phía trên</td></tr>
+    <tr><td class="zh">电脑</td><td class="py">diànnǎo</td><td><span class="type-tag">DT</span></td><td>máy tính</td></tr>
+    <tr><td class="zh">和</td><td class="py">hé</td><td><span class="type-tag">LK</span></td><td>và, cùng</td></tr>
+    <tr><td class="zh">本</td><td class="py">běn</td><td><span class="type-tag">LƯỢNG</span></td><td>cuốn, quyển</td></tr>
+    <tr><td class="zh">里</td><td class="py">lǐ</td><td><span class="type-tag">DT</span></td><td>bên trong, trong</td></tr>
+    <tr><td class="zh">前面</td><td class="py">qiánmiàn</td><td><span class="type-tag">DT</span></td><td>phía trước</td></tr>
+    <tr><td class="zh">后面</td><td class="py">hòumiàn</td><td><span class="type-tag">DT</span></td><td>phía sau</td></tr>
+    <tr><td class="zh">这儿</td><td class="py">zhèr</td><td><span class="type-tag">ĐT</span></td><td>ở đây, chỗ này</td></tr>
+    <tr><td class="zh">没有</td><td class="py">méiyǒu</td><td><span class="type-tag">ĐGT</span></td><td>không có</td></tr>
+    <tr><td class="zh">能</td><td class="py">néng</td><td><span class="type-tag">ĐT</span></td><td>có thể (năng lực/cho phép)</td></tr>
+    <tr><td class="zh">坐</td><td class="py">zuò</td><td><span class="type-tag">ĐGT</span></td><td>ngồi, đi (phương tiện)</td></tr>
+  </table>
+
+</div>
+
+<!-- ==================== TAB 2: NGỮ PHÁP ==================== -->
+<div id="grammar" class="tab-content">
+
+  <!-- BÀI 6 -->
+  <div class="section-title">📝 Bài 6 – Ngữ pháp</div>
+  <table>
+    <tr><th width="22%">Điểm ngữ pháp</th><th width="30%">Cấu trúc</th><th>Ví dụ</th></tr>
+    <tr>
+      <td class="gram-title">1. Động từ năng nguyện 会 (1)<br><span style="font-weight:normal;color:#666;font-size:0.88em">Diễn tả kỹ năng đã học</span></td>
+      <td><div class="gram-struct">S + 会 + ĐT (+ O)</div></td>
+      <td>
+        <div class="example-zh">我会说汉语。</div>
+        <div class="example-py">Wǒ huì shuō Hànyǔ.</div>
+        <div class="example-vi">Tôi biết nói tiếng Trung.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">她会做中国菜。</div>
+        <div class="example-py">Tā huì zuò Zhōngguó cài.</div>
+        <div class="example-vi">Cô ấy biết nấu món Trung Quốc.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">2. Câu có vị ngữ là tính từ<br><span style="font-weight:normal;color:#666;font-size:0.88em">Dùng 很 trước tính từ</span></td>
+      <td><div class="gram-struct">S + 很 + TT</div><div class="note">Không dùng 是 trước TT đơn lẻ</div></td>
+      <td>
+        <div class="example-zh">她妈妈做的菜很好吃。</div>
+        <div class="example-py">Tā māma zuò de cài hěn hǎochī.</div>
+        <div class="example-vi">Món ăn mẹ cô ấy nấu rất ngon.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">这个菜很好。</div>
+        <div class="example-py">Zhège cài hěn hǎo.</div>
+        <div class="example-vi">Món này rất tốt.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">3. Đại từ nghi vấn 怎么 (1)<br><span style="font-weight:normal;color:#666;font-size:0.88em">Hỏi cách thức</span></td>
+      <td><div class="gram-struct">怎么 + ĐT?</div></td>
+      <td>
+        <div class="example-zh">这个字怎么读？</div>
+        <div class="example-py">Zhège zì zěnme dú?</div>
+        <div class="example-vi">Chữ này đọc thế nào?</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">这个怎么写？</div>
+        <div class="example-py">Zhège zěnme xiě?</div>
+        <div class="example-vi">Cái này viết thế nào?</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- BÀI 7 -->
+  <div class="section-title">📝 Bài 7 – Ngữ pháp</div>
+  <table>
+    <tr><th width="22%">Điểm ngữ pháp</th><th width="30%">Cấu trúc</th><th>Ví dụ</th></tr>
+    <tr>
+      <td class="gram-title">1. Cách diễn tả ngày tháng (1)<br><span style="font-weight:normal;color:#666;font-size:0.88em">Tháng, ngày, thứ</span></td>
+      <td><div class="gram-struct">X月 + X日/号 + 星期X</div><div class="note">Thứ: 星期一～六 / 星期天</div></td>
+      <td>
+        <div class="example-zh">今天是三月二十号，星期五。</div>
+        <div class="example-py">Jīntiān shì sān yuè èrshí hào, xīngqī wǔ.</div>
+        <div class="example-vi">Hôm nay là ngày 20 tháng 3, thứ Sáu.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">我的生日是五月一号。</div>
+        <div class="example-py">Wǒ de shēngrì shì wǔ yuè yī hào.</div>
+        <div class="example-vi">Sinh nhật của tôi là ngày 1 tháng 5.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">2. Câu có vị ngữ là danh từ<br><span style="font-weight:normal;color:#666;font-size:0.88em">Dùng khi chỉ thời gian, số lượng</span></td>
+      <td><div class="gram-struct">S + 时间/数量</div><div class="note">Không cần 是 trong câu này</div></td>
+      <td>
+        <div class="example-zh">今天星期三。</div>
+        <div class="example-py">Jīntiān xīngqī sān.</div>
+        <div class="example-vi">Hôm nay thứ Ba.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">明天八月十五号。</div>
+        <div class="example-py">Míngtiān bā yuè shíwǔ hào.</div>
+        <div class="example-vi">Ngày mai là 15 tháng 8.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">3. Câu liên động (1)<br><span style="font-weight:normal;color:#666;font-size:0.88em">去 + nơi chốn + làm gì</span></td>
+      <td><div class="gram-struct">S + 去 + địa điểm + ĐT</div></td>
+      <td>
+        <div class="example-zh">我去学校看书。</div>
+        <div class="example-py">Wǒ qù xuéxiào kàn shū.</div>
+        <div class="example-vi">Tôi đến trường đọc sách.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">她去商店买东西。</div>
+        <div class="example-py">Tā qù shāngdiàn mǎi dōngxi.</div>
+        <div class="example-vi">Cô ấy đi cửa hàng mua đồ.</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- BÀI 8 -->
+  <div class="section-title">📝 Bài 8 – Ngữ pháp</div>
+  <table>
+    <tr><th width="22%">Điểm ngữ pháp</th><th width="30%">Cấu trúc</th><th>Ví dụ</th></tr>
+    <tr>
+      <td class="gram-title">1. Động từ năng nguyện 想<br><span style="font-weight:normal;color:#666;font-size:0.88em">Diễn tả mong muốn</span></td>
+      <td><div class="gram-struct">S + 想 + ĐT (+ O)</div></td>
+      <td>
+        <div class="example-zh">我想喝茶。</div>
+        <div class="example-py">Wǒ xiǎng hē chá.</div>
+        <div class="example-vi">Tôi muốn uống trà.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">他想去学校。</div>
+        <div class="example-py">Tā xiǎng qù xuéxiào.</div>
+        <div class="example-vi">Anh ấy muốn đến trường.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">2. Đại từ nghi vấn 多少<br><span style="font-weight:normal;color:#666;font-size:0.88em">Hỏi số lượng lớn (≥10)</span></td>
+      <td><div class="gram-struct">多少 + (lượng từ) + N?</div><div class="note">多少 không cần lượng từ đứng giữa</div></td>
+      <td>
+        <div class="example-zh">这个多少钱？</div>
+        <div class="example-py">Zhège duōshao qián?</div>
+        <div class="example-vi">Cái này bao nhiêu tiền?</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">你们学校有多少学生？</div>
+        <div class="example-py">Nǐmen xuéxiào yǒu duōshao xuésheng?</div>
+        <div class="example-vi">Trường bạn có bao nhiêu học sinh?</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">3. Lượng từ 个 và 口<br><span style="font-weight:normal;color:#666;font-size:0.88em">Đơn vị đếm</span></td>
+      <td><div class="gram-struct">số + 个/口 + N</div></td>
+      <td>
+        <div class="example-zh">我要两个杯子。</div>
+        <div class="example-py">Wǒ yào liǎng gè bēizi.</div>
+        <div class="example-vi">Tôi muốn hai cái cốc.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">我家有三口人。</div>
+        <div class="example-py">Wǒ jiā yǒu sān kǒu rén.</div>
+        <div class="example-vi">Gia đình tôi có 3 người.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">4. Cách diễn đạt số tiền<br><span style="font-weight:normal;color:#666;font-size:0.88em">块, 毛, 分</span></td>
+      <td><div class="gram-struct">X块 (X毛) (X分)</div><div class="note">块 = đồng nhân dân tệ, 毛 = hào</div></td>
+      <td>
+        <div class="example-zh">这个苹果两块五。</div>
+        <div class="example-py">Zhège píngguǒ liǎng kuài wǔ.</div>
+        <div class="example-vi">Quả táo này 2 tệ 5 hào.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">一共三十块钱。</div>
+        <div class="example-py">Yígòng sānshí kuài qián.</div>
+        <div class="example-vi">Tất cả 30 tệ.</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- BÀI 9 -->
+  <div class="section-title">📝 Bài 9 – Ngữ pháp</div>
+  <table>
+    <tr><th width="22%">Điểm ngữ pháp</th><th width="30%">Cấu trúc</th><th>Ví dụ</th></tr>
+    <tr>
+      <td class="gram-title">1. Động từ 在<br><span style="font-weight:normal;color:#666;font-size:0.88em">Diễn tả nơi tồn tại</span></td>
+      <td><div class="gram-struct">S + 在 + địa điểm</div></td>
+      <td>
+        <div class="example-zh">猫在椅子下面。</div>
+        <div class="example-py">Māo zài yǐzi xiàmiàn.</div>
+        <div class="example-vi">Con mèo ở dưới cái ghế.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">他在哪儿？</div>
+        <div class="example-py">Tā zài nǎr?</div>
+        <div class="example-vi">Anh ấy ở đâu?</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">2. Đại từ nghi vấn 哪儿<br><span style="font-weight:normal;color:#666;font-size:0.88em">Hỏi địa điểm</span></td>
+      <td><div class="gram-struct">S + ĐGT + 哪儿?</div></td>
+      <td>
+        <div class="example-zh">你儿子在哪儿工作？</div>
+        <div class="example-py">Nǐ érzi zài nǎr gōngzuò?</div>
+        <div class="example-vi">Con trai anh làm việc ở đâu?</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">你去哪儿？</div>
+        <div class="example-py">Nǐ qù nǎr?</div>
+        <div class="example-vi">Bạn đi đâu?</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">3. Giới từ 在<br><span style="font-weight:normal;color:#666;font-size:0.88em">Chỉ nơi hành động xảy ra</span></td>
+      <td><div class="gram-struct">S + 在 + địa điểm + ĐGT</div></td>
+      <td>
+        <div class="example-zh">他在医院工作。</div>
+        <div class="example-py">Tā zài yīyuàn gōngzuò.</div>
+        <div class="example-vi">Anh ấy làm việc tại bệnh viện.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">我们在学校学习。</div>
+        <div class="example-py">Wǒmen zài xuéxiào xuéxí.</div>
+        <div class="example-vi">Chúng tôi học tại trường.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">4. Trợ từ nghi vấn 呢 (2)<br><span style="font-weight:normal;color:#666;font-size:0.88em">Hỏi về nơi chốn</span></td>
+      <td><div class="gram-struct">N + 呢? (Tìm kiếm vật/người)</div></td>
+      <td>
+        <div class="example-zh">我的书呢？</div>
+        <div class="example-py">Wǒ de shū ne?</div>
+        <div class="example-vi">Sách của tôi đâu?</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">狗呢？</div>
+        <div class="example-py">Gǒu ne?</div>
+        <div class="example-vi">Con chó đâu rồi?</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- BÀI 10 -->
+  <div class="section-title">📝 Bài 10 – Ngữ pháp</div>
+  <table>
+    <tr><th width="22%">Điểm ngữ pháp</th><th width="30%">Cấu trúc</th><th>Ví dụ</th></tr>
+    <tr>
+      <td class="gram-title">1. Câu có từ 有 (tồn tại)<br><span style="font-weight:normal;color:#666;font-size:0.88em">Diễn tả vật ở đâu đó</span></td>
+      <td><div class="gram-struct">địa điểm + 有 + N</div><div class="note">Phủ định: 没有</div></td>
+      <td>
+        <div class="example-zh">桌子上有一个电脑。</div>
+        <div class="example-py">Zhuōzi shàng yǒu yí gè diànnǎo.</div>
+        <div class="example-vi">Trên bàn có một máy tính.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">椅子前面没有人。</div>
+        <div class="example-py">Yǐzi qiánmiàn méiyǒu rén.</div>
+        <div class="example-vi">Phía trước ghế không có ai.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">2. Liên từ 和<br><span style="font-weight:normal;color:#666;font-size:0.88em">Nối danh từ/đại từ</span></td>
+      <td><div class="gram-struct">N₁ + 和 + N₂</div><div class="note">Chỉ nối danh từ, không nối câu</div></td>
+      <td>
+        <div class="example-zh">桌子上有书和电脑。</div>
+        <div class="example-py">Zhuōzi shàng yǒu shū hé diànnǎo.</div>
+        <div class="example-vi">Trên bàn có sách và máy tính.</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">我和他是朋友。</div>
+        <div class="example-py">Wǒ hé tā shì péngyou.</div>
+        <div class="example-vi">Tôi và anh ấy là bạn.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">3. Động từ năng nguyện 能<br><span style="font-weight:normal;color:#666;font-size:0.88em">Khả năng/cho phép</span></td>
+      <td><div class="gram-struct">S + 能 + ĐGT</div></td>
+      <td>
+        <div class="example-zh">我能坐这儿吗？</div>
+        <div class="example-py">Wǒ néng zuò zhèr ma?</div>
+        <div class="example-vi">Tôi có thể ngồi đây không?</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">你能来吗？</div>
+        <div class="example-py">Nǐ néng lái ma?</div>
+        <div class="example-vi">Bạn có thể đến không?</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="gram-title">4. Câu cầu khiến với 请<br><span style="font-weight:normal;color:#666;font-size:0.88em">Yêu cầu lịch sự</span></td>
+      <td><div class="gram-struct">请 + ĐGT...</div></td>
+      <td>
+        <div class="example-zh">请坐！</div>
+        <div class="example-py">Qǐng zuò!</div>
+        <div class="example-vi">Mời ngồi!</div>
+        <hr style="margin:6px 0; border:none; border-top:1px dashed #ddd">
+        <div class="example-zh">请进！</div>
+        <div class="example-py">Qǐng jìn!</div>
+        <div class="example-vi">Mời vào!</div>
+      </td>
+    </tr>
+  </table>
+
+</div>
+
+<!-- ==================== TAB 3: GIAO TIẾP ==================== -->
+<div id="comm" class="tab-content">
+
+  <div class="section-title">💬 Bài 6 – Hỏi về kỹ năng & nhận xét</div>
+  <div class="dialog-box">
+    <div class="dialog-scene">📍 Hỏi về kỹ năng ngôn ngữ</div>
+    <div class="line-a"><span class="speaker">A:</span>你会说汉语吗？ Nǐ huì shuō Hànyǔ ma? → Bạn biết nói tiếng Trung không?</div>
+    <div class="line-b"><span class="speaker">B:</span>我会说一点儿。 Wǒ huì shuō yìdiǎnr. → Tôi biết nói một chút.</div>
+    <div class="line-a"><span class="speaker">A:</span>这个字怎么读？ Zhège zì zěnme dú? → Chữ này đọc thế nào?</div>
+    <div class="line-b"><span class="speaker">B:</span>读"汉字"。 Dú "Hànzì". → Đọc là "Hànzì".</div>
+  </div>
+
+  <div class="section-title">💬 Bài 7 – Hỏi về ngày tháng & lịch trình</div>
+  <div class="dialog-box">
+    <div class="dialog-scene">📍 Hỏi ngày tháng</div>
+    <div class="line-a"><span class="speaker">A:</span>请问，今天几号？ Qǐngwèn, jīntiān jǐ hào? → Xin hỏi, hôm nay ngày mấy?</div>
+    <div class="line-b"><span class="speaker">B:</span>今天三月十五号，星期一。 Jīntiān sān yuè shíwǔ hào, xīngqī yī. → Hôm nay ngày 15 tháng 3, thứ Hai.</div>
+    <div class="line-a"><span class="speaker">A:</span>你明天去学校吗？ Nǐ míngtiān qù xuéxiào ma? → Ngày mai bạn có đi học không?</div>
+    <div class="line-b"><span class="speaker">B:</span>我去学校看书。 Wǒ qù xuéxiào kàn shū. → Tôi đến trường để đọc sách.</div>
+  </div>
+
+  <div class="section-title">💬 Bài 8 – Mua sắm & hỏi giá</div>
+  <div class="dialog-box">
+    <div class="dialog-scene">📍 Tại cửa hàng</div>
+    <div class="line-a"><span class="speaker">A:</span>我想买这个杯子。 Wǒ xiǎng mǎi zhège bēizi. → Tôi muốn mua cái cốc này.</div>
+    <div class="line-b"><span class="speaker">B:</span>这个杯子多少钱？ Zhège bēizi duōshao qián? → Cái cốc này bao nhiêu tiền?</div>
+    <div class="line-a"><span class="speaker">A:</span>三十块。 Sānshí kuài. → 30 tệ.</div>
+    <div class="line-b"><span class="speaker">B:</span>我想喝茶，你呢？ Wǒ xiǎng hē chá, nǐ ne? → Tôi muốn uống trà, còn bạn?</div>
+    <div class="line-a"><span class="speaker">A:</span>我想吃米饭。 Wǒ xiǎng chī mǐfàn. → Tôi muốn ăn cơm.</div>
+  </div>
+
+  <div class="section-title">💬 Bài 9 – Hỏi địa điểm & vị trí</div>
+  <div class="dialog-box">
+    <div class="dialog-scene">📍 Hỏi về nơi làm việc</div>
+    <div class="line-a"><span class="speaker">A:</span>你儿子在哪儿工作？ Nǐ érzi zài nǎr gōngzuò? → Con trai anh làm việc ở đâu?</div>
+    <div class="line-b"><span class="speaker">B:</span>他在医院工作，他是医生。 Tā zài yīyuàn gōngzuò, tā shì yīshēng. → Anh ấy làm ở bệnh viện, là bác sĩ.</div>
+    <div class="line-a"><span class="speaker">A:</span>猫在哪儿？ Māo zài nǎr? → Con mèo ở đâu?</div>
+    <div class="line-b"><span class="speaker">B:</span>猫在椅子下面。 Māo zài yǐzi xiàmiàn. → Con mèo ở dưới cái ghế.</div>
+  </div>
+
+  <div class="section-title">💬 Bài 10 – Xin phép & mô tả vật</div>
+  <div class="dialog-box">
+    <div class="dialog-scene">📍 Tại quán cà phê</div>
+    <div class="line-a"><span class="speaker">A:</span>请问，我能坐这儿吗？ Qǐngwèn, wǒ néng zuò zhèr ma? → Xin hỏi, tôi có thể ngồi đây không?</div>
+    <div class="line-b"><span class="speaker">B:</span>请坐！这儿没有人。 Qǐng zuò! Zhèr méiyǒu rén. → Mời ngồi! Chỗ này không có ai.</div>
+    <div class="line-a"><span class="speaker">A:</span>桌子上有什么？ Zhuōzi shàng yǒu shénme? → Trên bàn có gì?</div>
+    <div class="line-b"><span class="speaker">B:</span>有书和电脑。 Yǒu shū hé diànnǎo. → Có sách và máy tính.</div>
+  </div>
+
+  <div class="culture-box">
+    <h3>🏮 Văn hóa Bài 10: Họ tên người Trung Quốc</h3>
+    <p>Người Trung Quốc ghi họ (姓 xìng) trước, tên (名 míng) sau. Hầu hết họ đơn âm tiết (李 Lǐ, 王 Wáng, 张 Zhāng...). Tên thường 1–2 âm tiết. Ví dụ: <strong>李月</strong> → họ 李, tên 月. Khi gọi trang trọng, dùng họ + 先生/小姐/老师.</p>
+  </div>
+
+</div>
+
+<!-- ==================== TAB 4: NGỮ ÂM ==================== -->
+<div id="phon" class="tab-content">
+
+  <div class="section-title">🔊 Bài 6 – Kết hợp thanh điệu từ 2 âm tiết (1): Thanh 1 + các thanh</div>
+  <div class="phon-card">
+    <div class="phon-title">双音节词语的声调搭配（1）：一声和各声调的搭配</div>
+    <div class="tone-box">
+      <div class="tone-item"><div class="tone-combo">1+1</div><div class="tone-example">āī → 阴天 yīntiān (trời âm u)</div></div>
+      <div class="tone-item"><div class="tone-combo">1+2</div><div class="tone-example">书房 shūfáng (phòng đọc sách)</div></div>
+      <div class="tone-item"><div class="tone-combo">1+3</div><div class="tone-example">今晚 jīnwǎn (tối nay)</div></div>
+      <div class="tone-item"><div class="tone-combo">1+4</div><div class="tone-example">出去 chūqù (ra ngoài)</div></div>
+      <div class="tone-item"><div class="tone-combo">1+0</div><div class="tone-example">妈妈 māma (mẹ)</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">🔊 Bài 7 – Kết hợp thanh điệu từ 2 âm tiết (2): Thanh 2 + các thanh</div>
+  <div class="phon-card">
+    <div class="phon-title">双音节词语的声调搭配（2）：二声和各声调的搭配</div>
+    <div class="tone-box">
+      <div class="tone-item"><div class="tone-combo">2+1</div><div class="tone-example">同学 tóngxué (bạn học)</div></div>
+      <div class="tone-item"><div class="tone-combo">2+2</div><div class="tone-example">人民 rénmín (nhân dân)</div></div>
+      <div class="tone-item"><div class="tone-combo">2+3</div><div class="tone-example">学校 xuéxiào (trường học)</div></div>
+      <div class="tone-item"><div class="tone-combo">2+4</div><div class="tone-example">明天 míngtiān (ngày mai) ❌→ míng tiān</div></div>
+      <div class="tone-item"><div class="tone-combo">2+0</div><div class="tone-example">朋友 péngyou (bạn bè)</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">🔊 Bài 8 – Kết hợp thanh điệu từ 2 âm tiết (3): Thanh 3 + các thanh</div>
+  <div class="phon-card">
+    <div class="phon-title">双音节词语的声调搭配（3）：三声和各声调的搭配</div>
+    <div class="tone-box">
+      <div class="tone-item"><div class="tone-combo">3+1</div><div class="tone-example">买书 mǎi shū (mua sách)</div></div>
+      <div class="tone-item"><div class="tone-combo">3+2</div><div class="tone-example">可能 kěnéng (có thể)</div></div>
+      <div class="tone-item"><div class="tone-combo">3+3 → 2+3</div><div class="tone-example">你好 nǐhǎo → níhǎo</div></div>
+      <div class="tone-item"><div class="tone-combo">3+4</div><div class="tone-example">请坐 qǐng zuò (mời ngồi)</div></div>
+      <div class="tone-item"><div class="tone-combo">3+0</div><div class="tone-example">我们 wǒmen (chúng tôi)</div></div>
+    </div>
+    <div class="note">⚠️ Khi 2 thanh 3 đứng cạnh nhau: thanh 3 đầu → thanh 2 khi đọc (nhưng ghi vẫn giữ dấu 3)</div>
+  </div>
+
+  <div class="section-title">🔊 Bài 9 – Kết hợp thanh điệu từ 2 âm tiết (4): Thanh 4 + các thanh</div>
+  <div class="phon-card">
+    <div class="phon-title">双音节词语的声调搭配（4）：四声和各声调的搭配</div>
+    <div class="tone-box">
+      <div class="tone-item"><div class="tone-combo">4+1</div><div class="tone-example">在家 zàijiā (ở nhà)</div></div>
+      <div class="tone-item"><div class="tone-combo">4+2</div><div class="tone-example">汉语 Hànyǔ (tiếng Trung)</div></div>
+      <div class="tone-item"><div class="tone-combo">4+3</div><div class="tone-example">下面 xiàmiàn (bên dưới)</div></div>
+      <div class="tone-item"><div class="tone-combo">4+4</div><div class="tone-example">工作 gōngzuò (làm việc)</div></div>
+      <div class="tone-item"><div class="tone-combo">4+0</div><div class="tone-example">爸爸 bàba (bố)</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">🔊 Bài 10 – Cách đọc thanh nhẹ, từ láy & hậu tố</div>
+  <div class="phon-card">
+    <div class="phon-title">1. Chức năng của thanh nhẹ (轻声的功能)</div>
+    <p style="margin-bottom:10px;font-size:0.93em;">Thanh nhẹ phân biệt nghĩa hoặc chỉ ra chức năng ngữ pháp:</p>
+    <table style="box-shadow:none; margin-bottom:0;">
+      <tr><th>Từ</th><th>Có thanh nhẹ</th><th>Không thanh nhẹ</th></tr>
+      <tr><td>买卖</td><td>mǎimài (kinh doanh)</td><td>mǎi mài (mua bán riêng lẻ)</td></tr>
+      <tr><td>东西</td><td>dōngxi (đồ vật)</td><td>dōng xī (đông tây)</td></tr>
+    </table>
+  </div>
+  <div class="phon-card">
+    <div class="phon-title">2. Từ láy (叠音词) – Đọc âm tiết sau nhẹ hơn</div>
+    <p style="font-size:0.93em;">妈妈 māma · 爸爸 bàba · 哥哥 gēge · 弟弟 dìdi · 看看 kànkan</p>
+  </div>
+  <div class="phon-card">
+    <div class="phon-title">3. Hậu tố mang thanh nhẹ: 们 / 子 / 头</div>
+    <div class="tone-box">
+      <div class="tone-item"><div class="tone-combo">-们</div><div class="tone-example">我们/你们/他们</div></div>
+      <div class="tone-item"><div class="tone-combo">-子</div><div class="tone-example">椅子 yǐzi · 桌子 zhuōzi</div></div>
+      <div class="tone-item"><div class="tone-combo">-头</div><div class="tone-example">里头 lǐtou · 外头 wàitou</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== TAB 5: CHỮ HÁN ==================== -->
+<div id="hanzi" class="tab-content">
+
+  <div class="section-title">✍️ Chữ độc thể học qua Bài 6–10</div>
+  <div class="hanzi-grid">
+    <div class="hanzi-card"><div class="hanzi-char">东</div><div class="hanzi-py">dōng</div><div class="hanzi-vi">đông (hướng)</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">我</div><div class="hanzi-py">wǒ</div><div class="hanzi-vi">tôi</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">西</div><div class="hanzi-py">xī</div><div class="hanzi-vi">tây (hướng)</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">四</div><div class="hanzi-py">sì</div><div class="hanzi-vi">bốn (4)</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">五</div><div class="hanzi-py">wǔ</div><div class="hanzi-vi">năm (5)</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">书</div><div class="hanzi-py">shū</div><div class="hanzi-vi">sách</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">少</div><div class="hanzi-py">shǎo</div><div class="hanzi-vi">ít</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">个</div><div class="hanzi-py">gè</div><div class="hanzi-vi">lượng từ</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">在</div><div class="hanzi-py">zài</div><div class="hanzi-vi">ở, đang</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">子</div><div class="hanzi-py">zǐ</div><div class="hanzi-vi">con; hậu tố</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">工</div><div class="hanzi-py">gōng</div><div class="hanzi-vi">công việc</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">上</div><div class="hanzi-py">shàng</div><div class="hanzi-vi">trên</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">下</div><div class="hanzi-py">xià</div><div class="hanzi-vi">dưới</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">本</div><div class="hanzi-py">běn</div><div class="hanzi-vi">cuốn/quyển; gốc</div></div>
+    <div class="hanzi-card"><div class="hanzi-char">末</div><div class="hanzi-py">mò</div><div class="hanzi-vi">ngọn; cuối</div></div>
+  </div>
+
+  <div class="section-title">✍️ Bút họa (笔画) – Bài 6: Nét số 6 (ㄥ, 乚, 一)</div>
+  <table>
+    <tr><th>Tên nét</th><th>Hướng viết</th><th>Chữ ví dụ</th></tr>
+    <tr><td>ㄥ héngzhégōuwān (ngang gập móc cong)</td><td>→ ↓ ↗</td><td>东 dōng · 力 lì</td></tr>
+    <tr><td>乚 shùwāngōu (sổ cong móc)</td><td>↓ ↗</td><td>我 wǒ · 家 jiā</td></tr>
+  </table>
+
+  <div class="section-title">✍️ Kết cấu chữ Hán (汉字结构) – Bài 6–10</div>
+  <table>
+    <tr><th>Bài</th><th>Kết cấu</th><th>Ví dụ</th></tr>
+    <tr><td>Bài 6</td><td>Độc thể (独体) & Hợp thể (合体)</td><td>一, 二 (độc thể) · 你, 她 (hợp thể)</td></tr>
+    <tr><td>Bài 7</td><td>Trái-phải (左右) & Trái-giữa-phải (左中右)</td><td>妈 māma · 谢 xiè</td></tr>
+    <tr><td>Bài 8</td><td>Trên-dưới (上下) & Trên-giữa-dưới (上中下)</td><td>字 zì · 茶 chá</td></tr>
+    <tr><td>Bài 9</td><td>Bao quanh 1 nửa (半包围)</td><td>在 zài · 医 yī</td></tr>
+    <tr><td>Bài 10</td><td>Bao quanh hoàn toàn (全包围)</td><td>国 guó · 回 huí</td></tr>
+  </table>
+
+  <div class="section-title">✍️ Bộ chữ (偏旁) – Bài 6–10</div>
+  <div style="padding:14px; background:white; border-radius:0 0 8px 8px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    <div class="bushou-card"><div class="bushou-char">氵</div><span class="bushou-name">3 chấm nước – Bài 7<br>汉 hàn · 海 hǎi</span></div>
+    <div class="bushou-card"><div class="bushou-char">讠</div><span class="bushou-name">nói – Bài 7<br>说 shuō · 请 qǐng</span></div>
+    <div class="bushou-card"><div class="bushou-char">车</div><span class="bushou-name">xe – Bài 8<br>输 shū · 辆 liàng</span></div>
+    <div class="bushou-card"><div class="bushou-char">口</div><span class="bushou-name">miệng – Bài 8<br>喝 hē · 吃 chī</span></div>
+    <div class="bushou-card"><div class="bushou-char">辶</div><span class="bushou-name">đường đi – Bài 9<br>这 zhè · 那 nà</span></div>
+    <div class="bushou-card"><div class="bushou-char">门</div><span class="bushou-name">cổng/cửa – Bài 9<br>问 wèn · 间 jiān</span></div>
+    <div class="bushou-card"><div class="bushou-char">口</div><span class="bushou-name">miệng (bộ thứ 2) – Bài 10<br>和 hé · 唱 chàng</span></div>
+    <div class="bushou-card"><div class="bushou-char">礻</div><span class="bushou-name">thần – Bài 10<br>谢 xiè · 祝 zhù</span></div>
+  </div>
+
+</div>
+
+<footer>📖 Giáo trình chuẩn HSK 1 · Tổng hợp Bài 6–10 · Chỉnh lý để ôn tập</footer>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
